@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fatir Amir Maulaya | My Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: #050914;
+    color: white;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #0754b8;
+    filter: blur(180px);
+    opacity: .25;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #087caa;
+    filter: blur(180px);
+    opacity: .2;
+    bottom: -150px;
+    right: -100px;
+    z-index: -1;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 9%;
+    background: rgba(5,9,20,.8);
+    border-bottom: 1px solid #ffffff15;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(15px);
+}
+
+.logo {
+    color: #36aaff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #36aaff;
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: muncul 1.2s ease;
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid #258ee8;
+    border-radius: 30px;
+    color: #57baff;
+    font-size: 12px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 7vw, 68px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #36aaff;
+    text-shadow: 0 0 25px #168bff70;
+}
+
+.hero p {
+    color: #aab8ca;
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    background: linear-gradient(90deg,#0877d9,#21b9ef);
+    border-radius: 8px;
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 0 25px #0877d955;
+    transition: .3s;
+}
+
+.btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 35px #0877d9;
+}
+
+section {
+    padding: 80px 9%;
+}
+
+.judul {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.judul span {
+    color: #36aaff;
+}
+
+.garis {
+    width: 65px;
+    height: 4px;
+    background: #36aaff;
+    margin: 0 auto 45px;
+    border-radius: 10px;
+}
+
+.about {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 40px;
+    background: linear-gradient(145deg,#111f35,#091322);
+    border: 1px solid #238ee544;
+    border-radius: 18px;
+    box-shadow: 0 15px 50px #0005;
+}
+
+.about p {
+    color: #b4c4d7;
+    line-height: 2;
+    font-size: 16px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+    max-width: 850px;
+    margin: auto;
+}
+
+.card {
+    background: #101c2e;
+    border: 1px solid #ffffff12;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: #36aaff;
+    box-shadow: 0 10px 35px #0877d933;
+}
+
+.card .icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #48b5ff;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: #bdc9d8;
+}
+
+.motto {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 50px 25px;
+    border-radius: 18px;
+    background: linear-gradient(120deg,#0754a5,#102b4b);
+}
+
+.motto h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+.motto p {
+    color: #d5eaff;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    border-top: 1px solid #ffffff15;
+    color: #8193aa;
+    font-size: 13px;
+}
+
+footer span {
+    color: #36aaff;
+}
+
+@keyframes muncul {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:600px) {
+    nav {
+        padding: 20px 5%;
+    }
+    nav a {
+        margin-left: 10px;
+        font-size: 12px;
+    }
+    .logo {
+        font-size: 17px;
+    }
+    .cards {
+        grid-template-columns: 1fr;
+    }
+    section {
+        padding: 65px 6%;
+    }
+    .about {
+        padding: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">FATIR.</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#about">Profil</a>
+        <a href="#hobi">Hobi</a>
+    </div>
+</nav>
+
+<!-- HOME -->
+<div class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">WELCOME TO MY PERSONAL WEBSITE</div>
+
+        <h1>HELLO, I'M<br>
+        <span>FATIR AMIR MAULAYA</span></h1>
+
+        <p>
+            Selamat datang di website pribadi saya.
+            Saya seorang pelajar kelas 12 TKJ yang memiliki
+            semangat untuk belajar, berkembang, dan meraih cita-cita.
+        </p>
+
+        <a href="#about" class="btn">KENALI SAYA →</a>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="judul">TENTANG <span>SAYA</span></h2>
+    <div class="garis"></div>
+
+    <div class="about">
+        <p>
+            Perkenalkan, nama saya <b>Fatir Amir Maulaya</b>.
+            Saya adalah siswa kelas <b>12 TKJ</b>.
+            Saya mempunyai semangat untuk terus belajar,
+            menambah pengalaman, dan mengembangkan kemampuan
+            diri agar bisa menjadi pribadi yang disiplin,
+            bertanggung jawab, dan sukses di masa depan.
+        </p>
+    </div>
+</section>
+
+<!-- BIODATA -->
+<section>
+    <h2 class="judul">MY <span>BIODATA</span></h2>
+    <div class="garis"></div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">👤</div>
+            <h3>Nama Lengkap</h3>
+            <p>Fatir Amir Maulaya</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎓</div>
+            <h3>Kelas</h3>
+            <p>12 TKJ</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🪖</div>
+            <h3>Cita-Cita</h3>
+            <p>Menjadi TNI</p>
+        </div>
+
+        <div class="card" id="hobi">
+            <div class="icon">⚽</div>
+            <h3>Hobi</h3>
+            <p>Bermain Sepak Bola</p>
+        </div>
+    </div>
+</section>
+
+<!-- MOTIVASI -->
+<section>
+    <div class="motto">
+        <h2>MY DREAM, MY FUTURE</h2>
+        <p>
+            "Jangan pernah menyerah untuk mengejar impian.
+            Disiplin, kerja keras, keberanian, dan doa
+            adalah langkah menuju masa depan yang lebih baik."
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 <span>FATIR AMIR MAULAYA</span></p>
+    <p>Personal Website | XII TKJ</p>
+</footer>
+
+</body>
+</html>
+
